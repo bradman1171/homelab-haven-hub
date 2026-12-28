@@ -1,4 +1,5 @@
 # Current tasks
+- [x] Tighten app groups into compact independent rows; verified 12px gaps, 37% less height at 1158px, all 27 tools, phone fit and search.
 - [x] Give the BMG-Server clock a cooler orbital background and check the live clock, text readability, phone fit and zoom reflow.
 - [ ] Set up the n8n-to-Hermes trigger after connecting Brad’s n8n (connection declined) and confirming its Hermes invocation.
 - [x] Add an Apply updates control covering all sources and document a clear Hermes handoff; keep sample execution disabled.
