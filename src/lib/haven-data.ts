@@ -148,6 +148,16 @@ export const sections: Section[] = [
 
 export const allApps = sections.flatMap((s) => s.apps);
 
+// Illustrative only: these are not PatchMon scan results or actual available releases.
+export const sampleUpdates = [
+  { id: "proxmox", host: "BMG-Server", name: "Proxmox VE", detail: "Host packages", priority: "Security", icon: icons.proxmox },
+  { id: "vaultwarden", host: "vaultwarden", name: "Vaultwarden", detail: "Container image", priority: "Security", icon: icons.vaultwarden },
+  { id: "immich", host: "immich", name: "Immich", detail: "Application release", priority: "Feature", icon: icons.immich },
+  { id: "pihole", host: "pihole", name: "Pi-hole", detail: "Core & web interface", priority: "Maintenance", icon: icons.pihole },
+  { id: "forgejo", host: "forgejo", name: "Forgejo", detail: "Application release", priority: "Maintenance", icon: icons.forgejo },
+  { id: "hermes", host: "hermes-ubuntu", name: "Hermes Dashboard", detail: "Ubuntu packages", priority: "Maintenance", icon: icons.hermes },
+];
+
 /** Deterministic wave so server and browser render the same chart. */
 export const wave = (n: number, seed: number, base: number, amp: number) =>
   Array.from({ length: n }, (_, i) =>
