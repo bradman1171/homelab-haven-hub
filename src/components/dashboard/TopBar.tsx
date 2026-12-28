@@ -1,6 +1,6 @@
 import { Pencil, Search, Settings } from "lucide-react";
 import { useEffect, useRef } from "react";
-import homelabLogo from "@/assets/brads-homelab-refined-logo.png.asset.json";
+import homelabLogo from "@/assets/brads-homelab-bmg-logo.png.asset.json";
 
 export function TopBar({ query, onQuery }: { query: string; onQuery: (q: string) => void }) {
   const input = useRef<HTMLInputElement>(null);
