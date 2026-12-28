@@ -88,12 +88,7 @@ export const sections: Section[] = [
     label: "Everyday",
     tone: "mint",
     apps: [
-      app("immich", "Immich", "Photos & memories", "48,210 photos", 14),
-      app("obsidian", "Obsidian", "Notes & vault sync", "1,284 notes", 9),
-      app("vaultwarden", "Vaultwarden", "Passwords", "312 logins", 7),
       app("hermes", "Hermes Dashboard", "AI agent · Ubuntu", "Idle", 31),
-      app("ente", "Ente Photos", "Encrypted photo library", "Sample status", 0),
-      app("ente", "Ente — Shared Albums", "Photo sharing", "Sample status", 0, "ente-shared"),
     ],
   },
   {
@@ -101,6 +96,9 @@ export const sections: Section[] = [
     label: "Media",
     tone: "violet",
     apps: [
+      app("immich", "Immich", "Photos & memories", "48,210 photos", 14),
+      app("obsidian", "Obsidian", "Notes & vault sync", "1,284 notes", 9),
+      app("ente", "Ente Photos", "Encrypted photo library", "Sample status", 0),
       app("plex", "Plex", "Media server", "Sample status", 0),
       app("seerr", "Seerr", "Requests", "3 pending", 22),
       app("sonarr", "Sonarr", "TV shows", "4 this week", 18),
@@ -137,6 +135,7 @@ export const sections: Section[] = [
     label: "Workspace & access",
     tone: "mint",
     apps: [
+      app("vaultwarden", "Vaultwarden", "Passwords", "312 logins", 7),
       app("forgejo", "Forgejo", "Git forge", "27 repos", 11),
       app("n8n", "n8n", "Workflow automation", "Sample status", 0),
       app("authentik", "Authentik — Admin", "Identity administration", "Sample status", 0, "authentik-admin"),
