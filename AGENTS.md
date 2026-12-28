@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 - Dashboard content (tools, groups, widget numbers) lives in `src/lib/haven-data.ts`; components in `src/components/dashboard/` only render it. Why: one place to swap sample data for real sources.
 - Tool icons are CDN asset pointers in `src/assets/apps/`; dark-on-dark icons use their light variant. Why: the theme is dark only.
+- Future all-source update execution uses n8n to trigger Hermes, which retains SSH access; follow `docs/hermes-updates.md` and keep execution disabled until authenticated live integration is verified. Why: the UI must not apply sample updates or expose host credentials.

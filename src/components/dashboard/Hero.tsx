@@ -29,11 +29,38 @@ export function Hero() {
 
   return (
     <div className="grid gap-4 lg:grid-cols-12">
-      <section aria-label="Server clock" className="aurora relative min-w-0 overflow-hidden rounded-2xl border lg:col-span-6">
-        <div className="dotgrid absolute inset-0 opacity-35" aria-hidden />
-        <div className="pointer-events-none absolute right-3 top-3 size-48 max-w-[80%] rounded-full border border-primary/8 sm:size-56" aria-hidden>
-          <div className="absolute inset-8 rounded-full border border-primary/8" />
-          <div className="absolute inset-16 rounded-full border border-primary/8" />
+      <section aria-label="Server clock" className="orbit-clock-sky relative isolate min-w-0 overflow-hidden rounded-2xl border lg:col-span-6">
+        <div className="pointer-events-none absolute inset-0 opacity-70" aria-hidden>
+          <svg viewBox="0 0 600 320" preserveAspectRatio="xMaxYMid slice" className="h-full w-full">
+            <defs>
+              <radialGradient id="orbit-planet-surface" cx="30%" cy="22%" r="80%">
+                <stop offset="0%" stopColor="var(--primary)" stopOpacity="0.32" />
+                <stop offset="55%" stopColor="var(--primary)" stopOpacity="0.07" />
+                <stop offset="100%" stopColor="var(--background)" stopOpacity="0.9" />
+              </radialGradient>
+              <linearGradient id="orbit-ring-light" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop stopColor="var(--primary)" stopOpacity="0.65" />
+                <stop offset="55%" stopColor="var(--violet)" stopOpacity="0.25" />
+                <stop offset="100%" stopColor="var(--primary)" stopOpacity="0.05" />
+              </linearGradient>
+            </defs>
+            <g fill="var(--foreground)">
+              <circle cx="50" cy="40" r="1" opacity="0.3" /><circle cx="230" cy="24" r="1" opacity="0.3" />
+              <circle cx="320" cy="65" r="1.5" opacity="0.5" /><circle cx="560" cy="25" r="1" opacity="0.5" />
+              <circle cx="550" cy="225" r="1.5" opacity="0.4" /><circle cx="360" cy="270" r="1" opacity="0.5" />
+              <circle cx="270" cy="210" r="1" opacity="0.2" /><circle cx="475" cy="285" r="1" opacity="0.4" />
+            </g>
+            <g transform="translate(465 135) rotate(-28)">
+              <ellipse rx="170" ry="86" fill="none" stroke="var(--primary)" strokeOpacity="0.07" strokeDasharray="2 9" />
+              <ellipse rx="138" ry="53" fill="none" stroke="var(--primary)" strokeOpacity="0.12" />
+              <circle r="72" fill="url(#orbit-planet-surface)" stroke="var(--primary)" strokeOpacity="0.22" />
+              <ellipse rx="115" ry="32" fill="none" stroke="url(#orbit-ring-light)" strokeWidth="2" />
+              <ellipse rx="122" ry="36" fill="none" stroke="var(--primary)" strokeOpacity="0.12" />
+              <circle cx="-130" cy="-18" r="4" fill="var(--primary)" opacity="0.7" />
+              <circle cx="-130" cy="-18" r="9" fill="var(--primary)" opacity="0.08" />
+            </g>
+            <path d="M360 270 430 240 475 285 550 225" fill="none" stroke="var(--primary)" strokeOpacity="0.08" />
+          </svg>
         </div>
         <div className="@container relative flex h-full min-h-56 flex-col justify-between gap-5 p-5 sm:min-h-64 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">

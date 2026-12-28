@@ -152,9 +152,10 @@ export const allApps = sections.flatMap((s) => s.apps);
 export const updateExecution = {
   scope: "all-available-sources",
   coordinator: "hermes",
+  trigger: "n8n",
   executionMethod: "ssh",
   status: "not-connected",
-  unavailableReason: "Connect Hermes and real update sources to enable Apply updates. No updates will run in this sample preview.",
+  unavailableReason: "Connect the n8n automation and real update sources to enable Apply updates. No updates will run in this sample preview.",
 } as const;
 
 // Illustrative only: these are not PatchMon scan results or actual available releases.

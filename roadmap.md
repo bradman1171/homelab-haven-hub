@@ -1,7 +1,8 @@
 # Current tasks
-- [ ] Set up the n8n-to-Hermes trigger after connecting Brad’s n8n and confirming its Hermes invocation.
-- [ ] Add an Apply updates control covering all sources and document a clear Hermes handoff; keep sample execution disabled.
-- [ ] Verify the control on desktop and phones and test that sample updates cannot be applied.
+- [x] Give the BMG-Server clock a cooler orbital background and check the live clock, text readability, phone fit and zoom reflow.
+- [ ] Set up the n8n-to-Hermes trigger after connecting Brad’s n8n (connection declined) and confirming its Hermes invocation.
+- [x] Add an Apply updates control covering all sources and document a clear Hermes handoff; keep sample execution disabled.
+- [x] Verify the final n8n handoff text and control on desktop and phones and test that sample updates cannot be applied.
 - [ ] Connect authenticated Hermes execution via SSH for local homelab hosting after Brad supplies the Hermes execution host, access configuration and real update sources.
 - [x] Add and verify an At a glance update overview with a priority chart and tool list; sample information until PatchMon connects.
 - [x] Remove the Updates tab and verify the dashboard at its former URL.

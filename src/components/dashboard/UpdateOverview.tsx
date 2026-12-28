@@ -50,6 +50,7 @@ export function UpdateOverview() {
       <div className="mt-5 grid gap-4 border-t pt-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
         <div className="min-w-0 space-y-1.5">
           <p className="text-sm font-medium">Hermes · all available update sources</p>
+          <p className="text-xs text-muted-foreground">Planned handoff: Orbit → n8n → Hermes → SSH updates</p>
           <p className="text-xs text-muted-foreground">PatchMon is not connected. These are examples, not automatically detected updates.</p>
           <p id="apply-updates-unavailable" className="text-xs text-warning">{updateExecution.unavailableReason}</p>
         </div>
