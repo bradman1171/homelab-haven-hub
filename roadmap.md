@@ -1,6 +1,7 @@
 # Current tasks
-- [x] Add and verify an Updates tab with clearly labeled sample information, search, refresh persistence and phone layouts; Brad chose sample preview.
-- [ ] Connect the Updates tab to real PatchMon information later, when Brad provides his server connection details.
+- [x] Add and verify an At a glance update overview with a priority chart and tool list; sample information until PatchMon connects.
+- [x] Remove the Updates tab and verify the dashboard at its former URL.
+- [ ] Connect the update overview to real PatchMon information later, when Brad provides his server connection details.
 - [x] Update BMG-Server clock card; verified desktop alignment and fit on phone and zoom-equivalent widths.
 - [x] Refine Midnight & mint styling and verify reflow at zoom-equivalent widths from 50% to 500% and phone sizes.
 - [x] Improve phone, tablet and desktop layouts; checked 11 widths from 320px to 1920px and phone search.
