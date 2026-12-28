@@ -1,6 +1,6 @@
 import { Pencil, Search, Settings } from "lucide-react";
 import { useEffect, useRef } from "react";
-import homelabLogo from "@/assets/brads-homelab-logo.png.asset.json";
+import homelabLogo from "@/assets/brads-homelab-refined-logo.png.asset.json";
 
 export function TopBar({ query, onQuery }: { query: string; onQuery: (q: string) => void }) {
   const input = useRef<HTMLInputElement>(null);
@@ -20,7 +20,7 @@ export function TopBar({ query, onQuery }: { query: string; onQuery: (q: string)
     <header className="sticky top-0 z-20 border-b bg-background/80 backdrop-blur-md">
       <div className="mx-auto grid max-w-[112.5rem] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-4 sm:px-6">
         <div className="flex min-w-0 items-center gap-2.5">
-          <img src={homelabLogo.url} alt="Brad's Homelab logo" width={32} height={32} className="size-8 shrink-0 rounded-lg" />
+          <img src={homelabLogo.url} alt="Brad's Homelab logo" width={40} height={40} className="size-10 shrink-0 rounded-xl" />
           <span className="min-w-0 font-display text-xl leading-tight sm:text-2xl">Brad's Homelab</span>
         </div>
         <label className="col-span-2 row-start-2 mx-auto flex min-h-11 w-full items-center gap-2.5 rounded-full border bg-card px-4 py-2 text-sm focus-within:border-primary/60 sm:col-span-1 sm:row-start-auto sm:max-w-md">

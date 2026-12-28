@@ -1,4 +1,5 @@
 # Current tasks
+- [ ] Choose a different Brad's Homelab icon style with Brad, then replace and verify the header and browser-tab icons.
 - [x] Shorten the planet clock and unify server vitals; verified aligned desktop panels, live clock, demo labels, and no overflow at eight phone/desktop/zoom-sized widths.
 - [x] Tighten app groups into compact independent rows; verified 12px gaps, 37% less height at 1158px, all 27 tools, phone fit and search.
 - [x] Give the BMG-Server clock a cooler orbital background and check the live clock, text readability, phone fit and zoom reflow.
