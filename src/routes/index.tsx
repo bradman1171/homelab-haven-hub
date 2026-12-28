@@ -1,23 +1,55 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { Apps } from "@/components/dashboard/Apps";
+import { Hero } from "@/components/dashboard/Hero";
+import { TopBar } from "@/components/dashboard/TopBar";
+import { Widgets } from "@/components/dashboard/Widgets";
+import { sections } from "@/lib/haven-data";
+
 export const Route = createFileRoute("/")({
+  validateSearch: (search): { q?: string } => {
+    const q = search["q"];
+    return typeof q === "string" && q ? { q } : {};
+  },
+  head: () => ({
+    meta: [
+      { title: "Haven — Homelab dashboard" },
+      {
+        name: "description",
+        content: "Haven homelab dashboard: Immich, Obsidian, Vaultwarden, Proxmox, Unraid, Pi-hole and the rest of the stack on one screen.",
+      },
+      { property: "og:title", content: "Haven — Homelab dashboard" },
+      { property: "og:description", content: "Every self-hosted tool, its status and live stats on one screen." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const { q = "" } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const needle = q.trim().toLowerCase();
+  const visible = sections
+    .map((s) => ({
+      ...s,
+      apps: s.apps.filter((a) => `${a.name} ${a.role} ${s.label}`.toLowerCase().includes(needle)),
+    }))
+    .filter((s) => s.apps.length > 0);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
+    <div className="min-h-screen">
+      <TopBar
+        query={q}
+        onQuery={(value) => navigate({ to: ".", search: value ? { q: value } : {}, replace: true })}
       />
+      <main className="mx-auto max-w-[1800px] space-y-4 px-4 py-5 sm:px-6">
+        <h1 className="sr-only">Haven homelab dashboard</h1>
+        {needle ? null : <Hero />}
+        <Apps sections={visible} />
+        {needle ? null : <Widgets />}
+      </main>
     </div>
   );
 }

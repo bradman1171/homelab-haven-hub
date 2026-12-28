@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Dashboard content (tools, groups, widget numbers) lives in `src/lib/haven-data.ts`; components in `src/components/dashboard/` only render it. Why: one place to swap sample data for real sources.
+- Tool icons are CDN asset pointers in `src/assets/apps/`; dark-on-dark icons use their light variant. Why: the theme is dark only.
