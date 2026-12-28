@@ -1,5 +1,5 @@
 # Current tasks
-- [ ] Replace Haven with a new name and matching icon; waiting for Brad’s name choice.
+- [x] Replace Haven with Orbit and a matching orbital icon; verified the name, logo and browser tab.
 - [x] Remove Homarr from Workspace & access.
 - [x] Remove qBittorrent VPN while keeping regular qBittorrent.
 - [x] Check the more compact app sections on desktop and phone sizes.

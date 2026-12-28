@@ -1,16 +1,6 @@
 import { Pencil, Search, Settings } from "lucide-react";
 import { useEffect, useRef } from "react";
-
-export function HavenMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" className={className} aria-hidden>
-      <path d="M16 6c4 4.500 4 10.500 0 15-4-4.500-4-10.500 0-15Z" />
-      <path d="M5.500 12c5 1 9 4.500 10.500 9-5 .5-9.500-3-10.500-9Z" />
-      <path d="M26.500 12c-5 1-9 4.500-10.500 9 5 .5 9.500-3 10.500-9Z" />
-      <path d="M8 25.500q8 2.500 16 0" />
-    </svg>
-  );
-}
+import orbitLogo from "@/assets/orbit-logo.png.asset.json";
 
 export function TopBar({ query, onQuery }: { query: string; onQuery: (q: string) => void }) {
   const input = useRef<HTMLInputElement>(null);
@@ -30,8 +20,8 @@ export function TopBar({ query, onQuery }: { query: string; onQuery: (q: string)
     <header className="sticky top-0 z-20 border-b bg-background/80 backdrop-blur-md">
       <div className="mx-auto grid max-w-[1800px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 px-4 py-3 sm:px-6">
         <div className="flex items-center gap-2.5">
-          <HavenMark className="size-7 text-primary" />
-          <span className="font-display text-2xl leading-none">Haven</span>
+          <img src={orbitLogo.url} alt="Orbit logo" width={32} height={32} className="size-8 shrink-0 rounded-lg" />
+          <span className="font-display text-2xl leading-none">Orbit</span>
         </div>
         <label className="mx-auto flex w-full max-w-md items-center gap-2.5 rounded-full border bg-card px-4 py-2 text-sm focus-within:border-primary/60">
           <Search className="size-4 shrink-0 text-muted-foreground" />

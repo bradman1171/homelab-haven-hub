@@ -81,10 +81,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Haven — Homelab dashboard" },
-      { name: "description", content: "Haven is a homelab dashboard: every self-hosted tool, its status and live stats on one screen." },
+      { title: "Orbit — Homelab dashboard" },
+      { name: "description", content: "Orbit is a homelab dashboard: every self-hosted tool, its status and live stats on one screen." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Haven — Homelab dashboard" },
+      { property: "og:title", content: "Orbit — Homelab dashboard" },
       { property: "og:description", content: "Every self-hosted tool, its status and live stats on one screen." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -95,7 +95,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
