@@ -39,6 +39,7 @@ export type App = {
 export type Section = { id: string; label: string; tone: Tone; apps: App[] };
 
 export const homelabDomain = "bradman117.xyz";
+export const serverName = "BMG-Server";
 
 export const icons = {
   wolf: wolf.url,
