@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Server } from "lucide-react";
 
-import clockArtwork from "@/assets/brads-homelab-clock.webp.asset.json";
+import clockArtwork from "@/assets/bmg-actual-server-clock.webp.asset.json";
 import { serverName, vitals } from "@/lib/haven-data";
 import { Label, Spark, toneClass } from "./primitives";
 
@@ -31,7 +31,7 @@ export function Hero() {
   return (
     <div className="grid gap-4 lg:grid-cols-12">
       <section aria-label="Server clock" className="orbit-clock-sky relative isolate min-w-0 overflow-hidden rounded-2xl border lg:col-span-6">
-        <img src={clockArtwork.url} alt="" width={1760} height={880} fetchPriority="high" className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-80" />
+        <img src={clockArtwork.url} alt="" width={1760} height={880} fetchPriority="high" className="pointer-events-none absolute inset-0 h-full w-full object-contain object-right opacity-80" />
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-linear-to-r from-background/60 via-background/20 to-transparent" />
         <div className="@container relative flex h-full min-h-56 flex-col justify-between gap-4 p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
