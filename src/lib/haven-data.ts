@@ -84,14 +84,6 @@ const app = (
 // Sample content: every number below is placeholder data for the mockup.
 export const sections: Section[] = [
   {
-    id: "everyday",
-    label: "Everyday",
-    tone: "mint",
-    apps: [
-      app("hermes", "Hermes Dashboard", "AI agent · Ubuntu", "Idle", 31),
-    ],
-  },
-  {
     id: "media",
     label: "Media",
     tone: "violet",
@@ -105,6 +97,7 @@ export const sections: Section[] = [
       app("radarr", "Radarr", "Movies", "2 upcoming", 17),
       app("bazarr", "Bazarr", "Subtitles", "Sample status", 0),
       app("tautulli", "Tautulli", "Plex monitoring", "Sample status", 0),
+      { ...app("wolf", "Wolf", "Headless gaming · Proxmox", "Planned", 0), url: "https://github.com/games-on-whales/wolf" },
     ],
   },
   {
@@ -116,7 +109,6 @@ export const sections: Section[] = [
       app("unraid", "Unraid", "Storage array", "62% of 48 TB", 5),
       app("qnap", "QNAP", "Network storage", "Sample status", 0),
       app("pihole", "Pi-hole", "DNS & ad blocking", "18.2% blocked", 2),
-      { ...app("wolf", "Wolf", "Headless gaming · Proxmox", "Planned", 0), url: "https://github.com/games-on-whales/wolf" },
     ],
   },
   {
@@ -135,6 +127,7 @@ export const sections: Section[] = [
     label: "Workspace & access",
     tone: "mint",
     apps: [
+      app("hermes", "Hermes Dashboard", "AI agent · Ubuntu", "Idle", 31),
       app("vaultwarden", "Vaultwarden", "Passwords", "312 logins", 7),
       app("forgejo", "Forgejo", "Git forge", "27 repos", 11),
       app("n8n", "n8n", "Workflow automation", "Sample status", 0),
