@@ -1,4 +1,8 @@
 # Current tasks
+- [ ] Set up the n8n-to-Hermes trigger after connecting Brad’s n8n and confirming its Hermes invocation.
+- [ ] Add an Apply updates control covering all sources and document a clear Hermes handoff; keep sample execution disabled.
+- [ ] Verify the control on desktop and phones and test that sample updates cannot be applied.
+- [ ] Connect authenticated Hermes execution via SSH for local homelab hosting after Brad supplies the Hermes execution host, access configuration and real update sources.
 - [x] Add and verify an At a glance update overview with a priority chart and tool list; sample information until PatchMon connects.
 - [x] Remove the Updates tab and verify the dashboard at its former URL.
 - [ ] Connect the update overview to real PatchMon information later, when Brad provides his server connection details.

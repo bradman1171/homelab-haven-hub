@@ -148,6 +148,15 @@ export const sections: Section[] = [
 
 export const allApps = sections.flatMap((s) => s.apps);
 
+/** Capability metadata only, not a task API. No real update executor is connected. */
+export const updateExecution = {
+  scope: "all-available-sources",
+  coordinator: "hermes",
+  executionMethod: "ssh",
+  status: "not-connected",
+  unavailableReason: "Connect Hermes and real update sources to enable Apply updates. No updates will run in this sample preview.",
+} as const;
+
 // Illustrative only: these are not PatchMon scan results or actual available releases.
 export const sampleUpdates = [
   { id: "proxmox", host: "BMG-Server", name: "Proxmox VE", detail: "Host packages", priority: "Security", icon: icons.proxmox },
