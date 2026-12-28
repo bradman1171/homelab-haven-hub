@@ -42,7 +42,7 @@ export function Apps({ sections }: { sections: Section[] }) {
                     <p className="truncate text-sm text-muted-foreground">{a.role}</p>
                   </div>
                   <div className="mt-auto flex items-center gap-2 border-t pt-3 font-mono text-[11px] text-muted-foreground">
-                    <span className="size-1.5 shrink-0 rounded-full bg-success" />
+                    <span className={`size-1.5 shrink-0 rounded-full ${a.stat === "Planned" ? "bg-warning" : "bg-success"}`} />
                     <span className="min-w-0 truncate">{a.stat}</span>
                     <span className="ml-auto shrink-0">{a.ping > 0 ? `${a.ping} ms` : "—"}</span>
                   </div>

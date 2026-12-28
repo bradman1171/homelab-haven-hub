@@ -1,3 +1,4 @@
+import wolf from "@/assets/apps/wolf.svg.asset.json";
 import authentik from "@/assets/apps/authentik.svg.asset.json";
 import bazarr from "@/assets/apps/bazarr.svg.asset.json";
 import beszel from "@/assets/apps/beszel.svg.asset.json";
@@ -42,6 +43,7 @@ export type Section = { id: string; label: string; tone: Tone; apps: App[] };
 export const homelabDomain = "bradman117.xyz";
 
 export const icons = {
+  wolf: wolf.url,
   authentik: authentik.url,
   bazarr: bazarr.url,
   beszel: beszel.url,
@@ -116,6 +118,7 @@ export const sections: Section[] = [
       app("unraid", "Unraid", "Storage array", "62% of 48 TB", 5),
       app("qnap", "QNAP", "Network storage", "Sample status", 0),
       app("pihole", "Pi-hole", "DNS & ad blocking", "18.2% blocked", 2),
+      { ...app("wolf", "Wolf", "Headless gaming · Proxmox", "Planned", 0), url: "https://github.com/games-on-whales/wolf" },
     ],
   },
   {
@@ -219,7 +222,7 @@ export const commits = [
   { repo: "brad/backup-scripts", msg: "Nightly restic snapshot to Unraid", when: "2 days ago", hash: "1b6f4d8" },
 ];
 
-export const uptime = allApps.map((a) => ({
+export const uptime = allApps.filter((a) => a.stat !== "Planned").map((a) => ({
   ...a,
   pct: a.id === "hermes" ? "99.2" : "100",
   ticks: Array.from({ length: 30 }, (_, t) => (a.id === "hermes" && t === 17 ? "warn" : "ok")),
