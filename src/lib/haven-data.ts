@@ -4,7 +4,6 @@ import bazarr from "@/assets/apps/bazarr.svg.asset.json";
 import beszel from "@/assets/apps/beszel.svg.asset.json";
 import cleanuparr from "@/assets/apps/cleanuparr.png.asset.json";
 import ente from "@/assets/apps/ente-photos.png.asset.json";
-import homarr from "@/assets/apps/homarr.svg.asset.json";
 import n8n from "@/assets/apps/n8n.svg.asset.json";
 import netdata from "@/assets/apps/netdata.svg.asset.json";
 import plex from "@/assets/apps/plex.svg.asset.json";
@@ -49,7 +48,6 @@ export const icons = {
   beszel: beszel.url,
   cleanuparr: cleanuparr.url,
   ente: ente.url,
-  homarr: homarr.url,
   n8n: n8n.url,
   netdata: netdata.url,
   plex: plex.url,
@@ -117,7 +115,6 @@ export const sections: Section[] = [
     tone: "violet",
     apps: [
       app("qbittorrent", "qBittorrent", "Downloads", "12.4 MB/s", 4),
-      app("qbittorrent", "qBittorrent VPN — Unraid", "VPN downloads", "Sample status", 0, "qbittorrent-vpn"),
       app("prowlarr", "Prowlarr", "Indexer management", "Sample status", 0),
       app("cleanuparr", "Cleanuparr", "Download cleanup", "Sample status", 0),
     ],
@@ -133,7 +130,6 @@ export const sections: Section[] = [
       app("n8n", "n8n", "Workflow automation", "Sample status", 0),
       app("authentik", "Authentik — Admin", "Identity administration", "Sample status", 0, "authentik-admin"),
       app("authentik", "Authentik — Apps", "Application portal", "Sample status", 0),
-      app("homarr", "Homarr", "Original homelab board", "Sample status", 0),
     ],
   },
   {
