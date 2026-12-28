@@ -8,7 +8,6 @@ import n8n from "@/assets/apps/n8n.svg.asset.json";
 import netdata from "@/assets/apps/netdata.svg.asset.json";
 import plex from "@/assets/apps/plex.svg.asset.json";
 import prowlarr from "@/assets/apps/prowlarr.svg.asset.json";
-import qnap from "@/assets/apps/qnap.svg.asset.json";
 import scrutiny from "@/assets/apps/scrutiny.svg.asset.json";
 import tautulli from "@/assets/apps/tautulli.svg.asset.json";
 import uptimeKuma from "@/assets/apps/uptime-kuma.svg.asset.json";
@@ -52,7 +51,6 @@ export const icons = {
   netdata: netdata.url,
   plex: plex.url,
   prowlarr: prowlarr.url,
-  qnap: qnap.url,
   scrutiny: scrutiny.url,
   tautulli: tautulli.url,
   "uptime-kuma": uptimeKuma.url,
@@ -105,7 +103,6 @@ export const sections: Section[] = [
     apps: [
       app("proxmox", "Proxmox VE", "Virtualization", "14 guests", 3),
       app("unraid", "Unraid", "Storage array", "62% of 48 TB", 5),
-      app("qnap", "QNAP", "Network storage", "Sample status", 0),
       app("pihole", "Pi-hole", "DNS & ad blocking", "18.2% blocked", 2),
     ],
   },
