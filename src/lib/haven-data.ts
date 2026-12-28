@@ -1,4 +1,5 @@
 import wolf from "@/assets/apps/wolf.svg.asset.json";
+import patchmon from "@/assets/apps/patchmon.svg.asset.json";
 import authentik from "@/assets/apps/authentik.svg.asset.json";
 import bazarr from "@/assets/apps/bazarr.svg.asset.json";
 import beszel from "@/assets/apps/beszel.svg.asset.json";
@@ -42,6 +43,7 @@ export const homelabDomain = "bradman117.xyz";
 export const serverName = "BMG-Server";
 
 export const icons = {
+  patchmon: patchmon.url,
   wolf: wolf.url,
   authentik: authentik.url,
   bazarr: bazarr.url,
@@ -139,6 +141,7 @@ export const sections: Section[] = [
       app("netdata", "Netdata — Proxmox", "Real-time metrics", "Sample status", 0),
       app("scrutiny", "Scrutiny", "Disk health", "Sample status", 0),
       app("uptime-kuma", "Uptime Kuma", "Service availability", "Sample status", 0),
+      { ...app("patchmon", "PatchMon", "Update monitoring", "Sample status", 0), url: "https://patchmon.net/" },
     ],
   },
 ];
