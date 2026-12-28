@@ -13,12 +13,12 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "Orbit — Homelab dashboard" },
+      { title: "Brad's Homelab — Dashboard" },
       {
         name: "description",
-        content: "Orbit homelab dashboard: Immich, Obsidian, Vaultwarden, Proxmox, Unraid, Pi-hole and the rest of the stack on one screen.",
+        content: "Brad's Homelab dashboard: Immich, Obsidian, Vaultwarden, Proxmox, Unraid, Pi-hole and the rest of the stack on one screen.",
       },
-      { property: "og:title", content: "Orbit — Homelab dashboard" },
+      { property: "og:title", content: "Brad's Homelab — Dashboard" },
       { property: "og:description", content: "Every self-hosted tool, its status and live stats on one screen." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -45,7 +45,7 @@ function Index() {
         onQuery={(value) => navigate({ to: ".", search: (prev) => { const { q: _q, ...rest } = prev; return value ? { ...rest, q: value } : rest; }, replace: true })}
       />
       <main className="mx-auto max-w-[112.5rem] space-y-4 px-4 py-5 sm:px-6">
-        <h1 className="sr-only">Orbit homelab dashboard</h1>
+        <h1 className="sr-only">Brad's Homelab dashboard</h1>
         {needle ? null : <Hero />}
         <Apps sections={visible} />
         {needle ? null : <Widgets />}

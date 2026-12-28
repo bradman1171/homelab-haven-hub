@@ -81,10 +81,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Orbit — Homelab dashboard" },
-      { name: "description", content: "Orbit is a homelab dashboard: every self-hosted tool, its status and live stats on one screen." },
+      { title: "Brad's Homelab — Dashboard" },
+      { name: "description", content: "Brad's Homelab is a personal dashboard: every self-hosted tool, its status and live stats on one screen." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Orbit — Homelab dashboard" },
+      { property: "og:title", content: "Brad's Homelab — Dashboard" },
       { property: "og:description", content: "Every self-hosted tool, its status and live stats on one screen." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
