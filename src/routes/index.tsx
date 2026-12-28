@@ -44,7 +44,7 @@ function Index() {
         query={q}
         onQuery={(value) => navigate({ to: ".", search: value ? { q: value } : {}, replace: true })}
       />
-      <main className="mx-auto max-w-[1800px] space-y-4 px-4 py-5 sm:px-6">
+      <main className="mx-auto max-w-[112.5rem] space-y-4 px-4 py-5 sm:px-6">
         <h1 className="sr-only">Orbit homelab dashboard</h1>
         {needle ? null : <Hero />}
         <Apps sections={visible} />

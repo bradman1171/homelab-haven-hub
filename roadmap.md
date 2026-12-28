@@ -1,4 +1,5 @@
 # Current tasks
+- [x] Refine Midnight & mint styling and verify reflow at zoom-equivalent widths from 50% to 500% and phone sizes.
 - [x] Improve phone, tablet and desktop layouts; checked 11 widths from 320px to 1920px and phone search.
 - [x] Replace Haven with Orbit and a matching orbital icon; verified the name, logo and browser tab.
 - [x] Remove Homarr from Workspace & access.

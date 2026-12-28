@@ -18,7 +18,7 @@ export function TopBar({ query, onQuery }: { query: string; onQuery: (q: string)
 
   return (
     <header className="sticky top-0 z-20 border-b bg-background/80 backdrop-blur-md">
-      <div className="mx-auto grid max-w-[1800px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-4 sm:px-6">
+      <div className="mx-auto grid max-w-[112.5rem] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-4 sm:px-6">
         <div className="flex items-center gap-2.5">
           <img src={orbitLogo.url} alt="Orbit logo" width={32} height={32} className="size-8 shrink-0 rounded-lg" />
           <span className="font-display text-2xl leading-none">Orbit</span>

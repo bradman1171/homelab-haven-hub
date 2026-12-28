@@ -14,7 +14,7 @@ export function Apps({ sections }: { sections: Section[] }) {
   return (
     <div className="grid items-start gap-4 lg:grid-cols-2">
       {sections.map((s) => (
-        <section key={s.id} aria-label={s.label} className={`${toneClass[s.tone]} min-w-0 rounded-2xl border bg-card p-3 ${s.id === "media" ? "lg:col-span-2" : ""}`}>
+        <section key={s.id} aria-label={s.label} className={`${toneClass[s.tone]} orbit-panel min-w-0 rounded-2xl border p-3 ${s.id === "media" ? "lg:col-span-2" : ""}`}>
           <header className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-1 pb-3 pt-1.5 sm:px-2">
             <span className="size-1.5 rounded-full bg-(--tone)" />
             <Label className="min-w-0 text-(--tone)">{s.label}</Label>
@@ -22,14 +22,14 @@ export function Apps({ sections }: { sections: Section[] }) {
               {s.apps.length} tools
             </span>
           </header>
-          <ul className={`grid grid-cols-1 min-[360px]:grid-cols-2 gap-2 ${s.id === "media" ? "sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" : s.apps.length % 3 === 0 ? "xl:grid-cols-3" : ""}`}>
+          <ul className={`tool-grid grid gap-2 ${s.id === "media" ? "sm:grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))]" : ""}`}>
             {s.apps.map((a) => (
               <li key={a.id} className="min-w-0">
                 <a
                   href={a.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="group relative flex h-full min-w-0 flex-col gap-2.5 rounded-xl border bg-background/60 p-3 transition duration-200 hover:-translate-y-0.5 hover:border-(--tone)/50 hover:bg-(--tone)/6 focus-visible:outline-2 focus-visible:outline-ring"
+                  className="orbit-tile group relative flex h-full min-w-0 flex-col gap-2.5 rounded-xl border p-3 transition duration-200 motion-safe:hover:-translate-y-0.5 hover:border-(--tone)/50 focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   <div className="flex items-start justify-between">
                     <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-foreground/6 ring-1 ring-foreground/8">
