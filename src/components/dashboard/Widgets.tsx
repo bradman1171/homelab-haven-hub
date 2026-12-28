@@ -133,7 +133,7 @@ function Unraid() {
 
 function Downloads() {
   return (
-    <Panel title="qBittorrent" icon={icons.qbittorrent} tone="violet" meta="↓ 12.4 MB/s  ↑ 1.1 MB/s" className="lg:col-span-5">
+    <Panel title="qBittorrent" icon={icons.qbittorrent} tone="violet" meta="↓ 12.4 MB/s  ↑ 1.1 MB/s" className="md:col-span-2 xl:col-span-5">
       <ul className="divide-y">
         {downloads.map((d) => (
           <li key={d.name} className="py-2.5 first:pt-0 last:pb-0">
@@ -164,7 +164,7 @@ function Downloads() {
 
 function ComingUp() {
   return (
-    <Panel title="Coming up" icon={icons.sonarr} tone="violet" meta="this week" className="lg:col-span-4">
+    <Panel title="Coming up" icon={icons.sonarr} tone="violet" meta="this week" className="xl:col-span-4">
       <ul className="space-y-2">
         {upcoming.map((u) => (
           <li key={u.title} className="flex items-center gap-3 rounded-xl bg-background/60 p-2.5">
@@ -186,7 +186,7 @@ function ComingUp() {
 
 function Requests() {
   return (
-    <Panel title="Seerr requests" icon={icons.seerr} tone="violet" meta="3 pending" className="lg:col-span-3">
+    <Panel title="Seerr requests" icon={icons.seerr} tone="violet" meta="3 pending" className="xl:col-span-3">
       <ul className="divide-y">
         {requests.map((r) => (
           <li key={r.title} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-3 first:pt-0 last:pb-0">
@@ -213,7 +213,7 @@ function Requests() {
 
 function Forgejo() {
   return (
-    <Panel title="Forgejo activity" icon={icons.forgejo} tone="ember" meta="27 repos" className="lg:col-span-4">
+    <Panel title="Forgejo activity" icon={icons.forgejo} tone="ember" meta="27 repos" className="xl:col-span-4">
       <ol className="relative space-y-4 before:absolute before:inset-y-1 before:left-[3px] before:w-px before:bg-border">
         {commits.map((c) => (
           <li key={c.hash} className="relative pl-5">
@@ -231,18 +231,18 @@ function Forgejo() {
 
 function Uptime() {
   return (
-    <Panel title="Uptime" tone="mint" meta="last 30 days" className="lg:col-span-8">
-      <ul className="grid gap-x-8 gap-y-3 md:grid-cols-2">
+    <Panel title="Uptime" tone="mint" meta="last 30 days" className="xl:col-span-8">
+      <ul className="grid gap-x-6 gap-y-3 min-[560px]:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
         {uptime.map((u) => (
-          <li key={u.id} className="grid grid-cols-[1.25rem_6.5rem_minmax(0,1fr)_3rem] items-center gap-2.5">
+          <li key={u.id} className="grid grid-cols-[1rem_minmax(0,1fr)_3rem] items-center gap-x-2 gap-y-1.5 min-[440px]:grid-cols-[1rem_7rem_minmax(0,1fr)_3rem]">
             <img src={u.icon} alt="" loading="lazy" className="size-4" />
             <span className="truncate text-sm">{u.name}</span>
-            <span className="flex h-4 gap-[2px]" aria-hidden>
+            <span className="col-span-3 row-start-2 flex h-4 gap-[2px] min-[440px]:col-span-1 min-[440px]:row-start-auto" aria-hidden>
               {u.ticks.map((t, i) => (
                 <span key={i} className={cn("flex-1 rounded-[2px]", t === "ok" ? "bg-success/70" : "bg-warning")} />
               ))}
             </span>
-            <span className="text-right font-mono text-[11px] text-muted-foreground">{u.pct}%</span>
+            <span className="col-start-3 row-start-1 text-right font-mono text-[11px] text-muted-foreground min-[440px]:col-start-4">{u.pct}%</span>
           </li>
         ))}
       </ul>
@@ -257,17 +257,17 @@ export function Widgets() {
         <Label>At a glance</Label>
         <span className="h-px flex-1 bg-border" />
       </div>
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         <Proxmox />
         <PiHole />
         <Unraid />
       </div>
-      <div className="grid gap-4 lg:grid-cols-12">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-12">
         <Downloads />
         <ComingUp />
         <Requests />
       </div>
-      <div className="grid gap-4 lg:grid-cols-12">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-12">
         <Forgejo />
         <Uptime />
       </div>

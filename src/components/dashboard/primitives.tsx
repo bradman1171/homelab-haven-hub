@@ -25,12 +25,12 @@ export function Panel({
   children: ReactNode;
 }) {
   return (
-    <section className={cn("rounded-2xl border bg-card p-5", toneClass[tone], className)}>
-      <header className="mb-4 flex items-center gap-2.5">
+    <section className={cn("min-w-0 rounded-2xl border bg-card p-4 sm:p-5", toneClass[tone], className)}>
+      <header className="mb-4 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2.5 gap-y-1.5">
         {icon ? <img src={icon} alt="" loading="lazy" className="size-5 shrink-0" /> : null}
-        <h2 className="min-w-0 truncate text-sm font-medium">{title}</h2>
+        <h2 className={`min-w-0 text-sm font-medium ${icon ? "" : "col-span-2"}`}>{title}</h2>
         {meta ? (
-          <span className="ml-auto shrink-0 font-mono text-[11px] text-muted-foreground">{meta}</span>
+          <span className="col-span-2 font-mono text-[11px] text-muted-foreground">{meta}</span>
         ) : null}
       </header>
       {children}

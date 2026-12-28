@@ -18,12 +18,12 @@ export function TopBar({ query, onQuery }: { query: string; onQuery: (q: string)
 
   return (
     <header className="sticky top-0 z-20 border-b bg-background/80 backdrop-blur-md">
-      <div className="mx-auto grid max-w-[1800px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 px-4 py-3 sm:px-6">
+      <div className="mx-auto grid max-w-[1800px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-4 sm:px-6">
         <div className="flex items-center gap-2.5">
           <img src={orbitLogo.url} alt="Orbit logo" width={32} height={32} className="size-8 shrink-0 rounded-lg" />
           <span className="font-display text-2xl leading-none">Orbit</span>
         </div>
-        <label className="mx-auto flex w-full max-w-md items-center gap-2.5 rounded-full border bg-card px-4 py-2 text-sm focus-within:border-primary/60">
+        <label className="col-span-2 row-start-2 mx-auto flex min-h-11 w-full items-center gap-2.5 rounded-full border bg-card px-4 py-2 text-sm focus-within:border-primary/60 sm:col-span-1 sm:row-start-auto sm:max-w-md">
           <Search className="size-4 shrink-0 text-muted-foreground" />
           <input
             ref={input}
@@ -31,11 +31,11 @@ export function TopBar({ query, onQuery }: { query: string; onQuery: (q: string)
             onChange={(e) => onQuery(e.target.value)}
             placeholder="Search your tools"
             aria-label="Search your tools"
-            className="min-w-0 flex-1 bg-transparent outline-hidden placeholder:text-muted-foreground"
+            className="min-w-0 flex-1 bg-transparent text-base outline-hidden placeholder:text-muted-foreground sm:text-sm"
           />
           <kbd className="hidden rounded-md border px-1.5 font-mono text-[11px] text-muted-foreground sm:inline">/</kbd>
         </label>
-        <div className="flex items-center gap-1">
+        <div className="col-start-2 row-start-1 flex items-center gap-1 sm:col-start-3">
           <button type="button" aria-label="Edit board" className="hidden size-9 place-items-center rounded-full text-muted-foreground transition hover:bg-accent hover:text-foreground sm:grid">
             <Pencil className="size-4" />
           </button>
