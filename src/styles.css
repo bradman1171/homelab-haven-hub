@@ -142,7 +142,7 @@
 }
 
 @utility orbit-clock {
-  font-size: clamp(2.75rem, 19cqi, 8rem);
+  font-size: clamp(2.75rem, 17cqi, 6rem);
 }
 
 /* Static orbital atmosphere: no motion, no loading delay, readable at every width. */
