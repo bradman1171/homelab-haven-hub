@@ -19,7 +19,7 @@ export function Apps({ sections }: { sections: Section[] }) {
             <span className="size-1.5 rounded-full bg-(--tone)" />
             <Label className="text-(--tone)">{s.label}</Label>
             <span className="ml-auto font-mono text-[11px] text-muted-foreground">
-              {s.apps.length} online
+              {s.apps.length} tools
             </span>
           </header>
           <ul className="grid grid-cols-2 gap-2">
@@ -44,7 +44,7 @@ export function Apps({ sections }: { sections: Section[] }) {
                   <div className="mt-auto flex items-center gap-2 border-t pt-3 font-mono text-[11px] text-muted-foreground">
                     <span className="size-1.5 shrink-0 rounded-full bg-success" />
                     <span className="min-w-0 truncate">{a.stat}</span>
-                    <span className="ml-auto shrink-0">{a.ping} ms</span>
+                    <span className="ml-auto shrink-0">{a.ping > 0 ? `${a.ping} ms` : "—"}</span>
                   </div>
                 </a>
               </li>

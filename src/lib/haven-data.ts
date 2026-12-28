@@ -1,3 +1,17 @@
+import authentik from "@/assets/apps/authentik.svg.asset.json";
+import bazarr from "@/assets/apps/bazarr.svg.asset.json";
+import beszel from "@/assets/apps/beszel.svg.asset.json";
+import cleanuparr from "@/assets/apps/cleanuparr.png.asset.json";
+import ente from "@/assets/apps/ente-photos.png.asset.json";
+import homarr from "@/assets/apps/homarr.svg.asset.json";
+import n8n from "@/assets/apps/n8n.svg.asset.json";
+import netdata from "@/assets/apps/netdata.svg.asset.json";
+import plex from "@/assets/apps/plex.svg.asset.json";
+import prowlarr from "@/assets/apps/prowlarr.svg.asset.json";
+import qnap from "@/assets/apps/qnap.svg.asset.json";
+import scrutiny from "@/assets/apps/scrutiny.svg.asset.json";
+import tautulli from "@/assets/apps/tautulli.svg.asset.json";
+import uptimeKuma from "@/assets/apps/uptime-kuma.svg.asset.json";
 import forgejo from "@/assets/apps/forgejo.svg.asset.json";
 import hermes from "@/assets/apps/hermes-light.svg.asset.json";
 import immich from "@/assets/apps/immich.svg.asset.json";
@@ -25,7 +39,23 @@ export type App = {
 
 export type Section = { id: string; label: string; tone: Tone; apps: App[] };
 
+export const homelabDomain = "bradman117.xyz";
+
 export const icons = {
+  authentik: authentik.url,
+  bazarr: bazarr.url,
+  beszel: beszel.url,
+  cleanuparr: cleanuparr.url,
+  ente: ente.url,
+  homarr: homarr.url,
+  n8n: n8n.url,
+  netdata: netdata.url,
+  plex: plex.url,
+  prowlarr: prowlarr.url,
+  qnap: qnap.url,
+  scrutiny: scrutiny.url,
+  tautulli: tautulli.url,
+  "uptime-kuma": uptimeKuma.url,
   immich: immich.url,
   obsidian: obsidian.url,
   vaultwarden: vaultwarden.url,
@@ -46,7 +76,8 @@ const app = (
   role: string,
   stat: string,
   ping: number,
-): App => ({ id, name, role, stat, ping, icon: icons[id], url: `https://${id}.haven.lan` });
+  shortcutId: string = id,
+): App => ({ id: shortcutId, name, role, stat, ping, icon: icons[id], url: `https://${shortcutId}.${homelabDomain}` });
 
 // Sample content: every number below is placeholder data for the mockup.
 export const sections: Section[] = [
@@ -58,7 +89,9 @@ export const sections: Section[] = [
       app("immich", "Immich", "Photos & memories", "48,210 photos", 14),
       app("obsidian", "Obsidian", "Notes & vault sync", "1,284 notes", 9),
       app("vaultwarden", "Vaultwarden", "Passwords", "312 logins", 7),
-      app("hermes", "Hermes", "AI agent", "Idle", 31),
+      app("hermes", "Hermes Dashboard", "AI agent · Ubuntu", "Idle", 31),
+      app("ente", "Ente Photos", "Encrypted photo library", "Sample status", 0),
+      app("ente", "Ente — Shared Albums", "Photo sharing", "Sample status", 0, "ente-shared"),
     ],
   },
   {
@@ -66,10 +99,12 @@ export const sections: Section[] = [
     label: "Media",
     tone: "violet",
     apps: [
+      app("plex", "Plex", "Media server", "Sample status", 0),
       app("seerr", "Seerr", "Requests", "3 pending", 22),
       app("sonarr", "Sonarr", "TV shows", "4 this week", 18),
       app("radarr", "Radarr", "Movies", "2 upcoming", 17),
-      app("qbittorrent", "qBittorrent", "Downloads", "12.4 MB/s", 4),
+      app("bazarr", "Bazarr", "Subtitles", "Sample status", 0),
+      app("tautulli", "Tautulli", "Plex monitoring", "Sample status", 0),
     ],
   },
   {
@@ -77,10 +112,44 @@ export const sections: Section[] = [
     label: "Systems",
     tone: "ember",
     apps: [
-      app("proxmox", "Proxmox", "Virtualization", "14 guests", 3),
+      app("proxmox", "Proxmox VE", "Virtualization", "14 guests", 3),
       app("unraid", "Unraid", "Storage array", "62% of 48 TB", 5),
+      app("qnap", "QNAP", "Network storage", "Sample status", 0),
       app("pihole", "Pi-hole", "DNS & ad blocking", "18.2% blocked", 2),
+    ],
+  },
+  {
+    id: "downloads",
+    label: "Downloads & automation",
+    tone: "violet",
+    apps: [
+      app("qbittorrent", "qBittorrent", "Downloads", "12.4 MB/s", 4),
+      app("qbittorrent", "qBittorrent VPN — Unraid", "VPN downloads", "Sample status", 0, "qbittorrent-vpn"),
+      app("prowlarr", "Prowlarr", "Indexer management", "Sample status", 0),
+      app("cleanuparr", "Cleanuparr", "Download cleanup", "Sample status", 0),
+    ],
+  },
+  {
+    id: "workspace",
+    label: "Workspace & access",
+    tone: "mint",
+    apps: [
       app("forgejo", "Forgejo", "Git forge", "27 repos", 11),
+      app("n8n", "n8n", "Workflow automation", "Sample status", 0),
+      app("authentik", "Authentik — Admin", "Identity administration", "Sample status", 0, "authentik-admin"),
+      app("authentik", "Authentik — Apps", "Application portal", "Sample status", 0),
+      app("homarr", "Homarr", "Original homelab board", "Sample status", 0),
+    ],
+  },
+  {
+    id: "monitoring",
+    label: "Monitoring",
+    tone: "ember",
+    apps: [
+      app("beszel", "Beszel", "Server monitoring", "Sample status", 0),
+      app("netdata", "Netdata — Proxmox", "Real-time metrics", "Sample status", 0),
+      app("scrutiny", "Scrutiny", "Disk health", "Sample status", 0),
+      app("uptime-kuma", "Uptime Kuma", "Service availability", "Sample status", 0),
     ],
   },
 ];

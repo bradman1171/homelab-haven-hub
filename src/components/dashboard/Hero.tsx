@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { allApps, vitals } from "@/lib/haven-data";
+import { allApps, homelabDomain, vitals } from "@/lib/haven-data";
 import { Label, Spark, toneClass } from "./primitives";
 
 function greeting(h: number) {
@@ -33,7 +33,7 @@ export function Hero() {
         <div className="relative flex h-full min-h-72 flex-col justify-between gap-8 p-6 sm:p-8">
           <div className="flex items-center justify-between gap-4">
             <Label>{now ? `${greeting(now.getHours())}, Brad` : "Welcome back, Brad"}</Label>
-            <Label className="hidden sm:inline">haven.lan</Label>
+            <Label className="hidden sm:inline">{homelabDomain}</Label>
           </div>
           <div>
             <p className={`font-display text-[clamp(5rem,13vw,10.5rem)] leading-[0.85] tracking-tight transition-opacity duration-500 ${now ? "" : "opacity-0"}`}>
@@ -45,7 +45,7 @@ export function Hero() {
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
             <span className="inline-flex items-center gap-2 rounded-full border bg-background/50 px-3 py-1.5 text-sm backdrop-blur-sm">
               <span className="live-dot size-2 rounded-full bg-success" />
-              All {allApps.length} services online
+              {allApps.length} shortcuts · demo status
             </span>
             <div className="flex items-center gap-1" aria-hidden>
               {allApps.map((a) => (
